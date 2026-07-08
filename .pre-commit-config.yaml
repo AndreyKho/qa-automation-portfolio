@@ -1,0 +1,20 @@
+repos:
+  # Базовые проверки для любого репо
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: end-of-file-fixer          # каждый файл заканчивается \n
+      - id: trailing-whitespace        # убирает пробелы в конце строк
+      - id: check-yaml                 # ломается на битом YAML
+      - id: check-added-large-files    # блокирует случайно закоммиченные бинарники
+        args: ['--maxkb=500']
+      - id: check-merge-conflict       # ловит незачищенные <<<<<<< HEAD
+      - id: mixed-line-ending          # унифицирует LF/CRLF
+
+  # Ruff — линтер + форматтер Python
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.4
+    hooks:
+      - id: ruff                       # линт (пойманные ошибки — фиксит автоматически)
+        args: [--fix]
+      - id: ruff-format                # форматирование (как black)
