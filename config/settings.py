@@ -13,6 +13,8 @@ class Settings:
     kanboard_api_url: str
     kanboard_user: str
     kanboard_token: str
+    kanboard_admin_user: str
+    kanboard_admin_password: str
     the_internet_url: str
     petstore_url: str
     petstore_api_url: str
@@ -24,6 +26,8 @@ class Settings:
             kanboard_api_url=os.environ["KANBOARD_API_URL"],
             kanboard_user=os.environ["KANBOARD_USER"],
             kanboard_token=os.environ["KANBOARD_TOKEN"],
+            kanboard_admin_user=os.environ["KANBOARD_ADMIN_USER"],
+            kanboard_admin_password=os.environ["KANBOARD_ADMIN_PASSWORD"],
             the_internet_url=os.environ["THE_INTERNET_URL"],
             petstore_url=os.environ["PETSTORE_URL"],
             petstore_api_url=os.environ["PETSTORE_API_URL"],
