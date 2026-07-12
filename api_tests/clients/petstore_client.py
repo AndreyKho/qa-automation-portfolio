@@ -2,6 +2,9 @@
 
 import requests
 import random
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class PetstoreAPIError(Exception):
@@ -50,6 +53,7 @@ class PetstoreClient:
     def create_pet(
         self, name: str, status: str = "available", pet_id: int | None = None
     ) -> dict:
+        logger.info(f"POST /pet name={name!r} status={status!r}")
         payload = {
             "id": pet_id
             if pet_id is not None
@@ -60,6 +64,7 @@ class PetstoreClient:
             "status": status,
         }
         response = self.session.post(f"{self.base_url}/pet", json=payload)
+        logger.debug(f"Response {response.status_code}: {response.text[:200]}")
         self._raise_for_status(response, "POST /pet")
         return response.json()
 

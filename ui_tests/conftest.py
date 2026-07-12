@@ -6,7 +6,7 @@ from ui_tests.pages.login_page import LoginPage
 from config.settings import settings
 
 
-@pytest.fixture(scope="function")
+@pytest.fixture(scope="session")
 def driver():
     options = Options()
     options.add_argument("--headless=new")
@@ -14,6 +14,14 @@ def driver():
     driver = webdriver.Chrome(options=options)
     yield driver
     driver.quit()
+
+
+@pytest.fixture(autouse=True)
+def clean_state(driver):
+    yield
+    driver.delete_all_cookies()
+    driver.execute_script("window.localStorage.clear(); window.sessionStorage.clear();")
+    driver.get(settings.kanboard_url)
 
 
 @pytest.fixture(scope="function")

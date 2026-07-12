@@ -97,3 +97,10 @@ qa-automation-portfolio/
 ├── requirements.txt     # runtime-зависимости
 ├── requirements-dev.txt # dev-зависимости (линтеры, pre-commit)
 └── .pre-commit-config.yaml
+```
+
+## Параллельный прогон
+
+- **API**: `pytest -m api -n auto` — полностью параллельно.
+- **UI**: `pytest -m ui` — сериально. Kanboard использует SQLite и не поддерживает concurrent login одного и того же юзера.
+- **Всё**: `pytest -n auto --dist=loadfile` — API параллельно, UI один worker.
