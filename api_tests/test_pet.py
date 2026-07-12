@@ -58,6 +58,7 @@ class TestPets:
                 petstore_client.get_pet(pet_id=NONEXISTENT_ID)
 
     @allure.story("Find by status")
+    @pytest.mark.slow
     @pytest.mark.api
     @pytest.mark.parametrize("status", [STATUS_AVAILABLE, STATUS_PENDING, STATUS_SOLD])
     def test_find_by_status(self, status, petstore_client):
