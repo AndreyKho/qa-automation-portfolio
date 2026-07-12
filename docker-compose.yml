@@ -16,6 +16,13 @@ services:
       - "7080:5000"
     restart: unless-stopped
 
+  petstore:
+    image: swaggerapi/petstore3:latest
+    container_name: petstore
+    ports:
+      - "8090:8080"
+    restart: unless-stopped
+
 volumes:
   kanboard_data: null
   kanboard_plugins: null
