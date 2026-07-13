@@ -97,3 +97,18 @@ qa-automation-portfolio/
 ├── requirements.txt     # runtime-зависимости
 ├── requirements-dev.txt # dev-зависимости (линтеры, pre-commit)
 └── .pre-commit-config.yaml
+```
+
+## Selenium vs Playwright
+
+Проект использует **оба фреймворка параллельно** — Selenium в `ui_tests/`, Playwright в `playwright_tests/`.
+
+| Аспект | Selenium | Playwright |
+|--------|----------|-----------|
+| Waits | Explicit (`WebDriverWait`) | Auto-wait встроен |
+| Локаторы | `(By.X, "value")` кортежи | Строки CSS/XPath/text |
+| Изоляция | Autouse `clean_state` fixture | `BrowserContext` из коробки |
+| Скорость (2 UI-теста) | ~3с | ~2.5с |
+| Cleanup код | Ручной | Не нужен |
+
+Запуск: `pytest -m ui` (Selenium) / `pytest -m playwright` (Playwright).
