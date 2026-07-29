@@ -76,7 +76,7 @@ jobs:
           # Если это публичный Swagger Petstore — оставь как ниже.
           PETSTORE_URL: https://petstore.swagger.io
           PETSTORE_API_URL: https://petstore.swagger.io/v2
-        run: pytest -v --alluredir=reports/allure-results
+        run: pytest -s -v --alluredir=reports/allure-results
  
       # 8. Складываем отчёт как артефакт даже при упавших тестах (if: always()),
       #    чтобы можно было скачать и посмотреть, что сломалось.
